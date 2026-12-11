@@ -1,0 +1,265 @@
+:root {
+    --bg-main: #f0faf8;         /* Verde agua muy claro de fondo */
+    --bg-gradient: #dff5f0;     /* Verde agua pastel suave */
+    --aqua-light: #bcece0;      /* Detalles y bordes */
+    --aqua-medium: #64c5b1;     /* Acentos principales */
+    --aqua-dark: #1d6f63;       /* Títulos y contrastes */
+    --text-dark: #23423d;       /* Texto principal legible */
+    --text-muted: #527972;      /* Subtítulos */
+    --white: #ffffff;
+    --shadow: 0 15px 35px rgba(29, 111, 99, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-gradient) 50%, var(--bg-main) 100%);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.7;
+}
+
+/* --- PORTADA --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: radial-gradient(circle at center, #ffffff 0%, var(--bg-gradient) 100%);
+    position: relative;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.subtitle {
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--aqua-medium);
+    margin-bottom: 1rem;
+    background: var(--white);
+    padding: 6px 18px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(100, 197, 177, 0.2);
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    color: var(--aqua-dark);
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+}
+
+.scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--aqua-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.arrow {
+    font-size: 1.4rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(8px); }
+    60% { transform: translateY(4px); }
+}
+
+/* --- CONTENEDOR DE ETAPAS --- */
+.timeline-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10rem;
+}
+
+.stage {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+    gap: 4.5rem;
+}
+
+/* Alternar lado en PC para las etapas pares */
+.stage.reverse .photos-grid {
+    order: 2;
+}
+
+.stage.reverse .text-box {
+    order: 1;
+}
+
+/* --- COLLAGE DE 3 FOTOS (OPTIMIZADO PARA PC) --- */
+.photos-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(10, 42px);
+    gap: 14px;
+    position: relative;
+}
+
+.photo-card {
+    background: var(--white);
+    padding: 10px 10px 24px 10px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--aqua-light);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, z-index 0s;
+    overflow: hidden;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+/* Distribución asimétrica elegante de las 3 fotos */
+.photo-card.p1 {
+    grid-column: 1 / 8;
+    grid-row: 1 / 7;
+    transform: rotate(-2deg);
+    z-index: 2;
+}
+
+.photo-card.p2 {
+    grid-column: 7 / 13;
+    grid-row: 2 / 8;
+    transform: rotate(2.5deg);
+    z-index: 3;
+}
+
+.photo-card.p3 {
+    grid-column: 3 / 10;
+    grid-row: 6 / 11;
+    transform: rotate(-1deg);
+    z-index: 4;
+}
+
+.photo-card:hover {
+    transform: scale(1.06) rotate(0deg) !important;
+    z-index: 10;
+    box-shadow: 0 22px 45px rgba(29, 111, 99, 0.25);
+}
+
+/* --- CAJA DE TEXTO --- */
+.text-box {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 2px solid var(--aqua-light);
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.text-box::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 30px;
+    width: 50px;
+    height: 6px;
+    background: var(--aqua-medium);
+    border-radius: 10px;
+}
+
+.stage-number {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--aqua-medium);
+    margin-bottom: 0.5rem;
+}
+
+.text-box h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: var(--aqua-dark);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.text-box p {
+    font-size: 1.08rem;
+    color: var(--text-dark);
+}
+
+/* --- FOOTER --- */
+.footer {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: linear-gradient(0deg, var(--aqua-light) 0%, transparent 100%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--aqua-dark);
+}
+
+/* --- RESPONSIVE (TABLETS Y CELULARES) --- */
+@media (max-width: 960px) {
+    .timeline-container {
+        gap: 6rem;
+        padding: 3rem 1.2rem;
+    }
+
+    .stage {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .stage.reverse .photos-grid,
+    .stage.reverse .text-box {
+        order: unset;
+    }
+
+    .photos-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .photo-card {
+        transform: none !important;
+        height: 320px;
+    }
+
+    .text-box {
+        padding: 2rem;
+    }
+
+    .text-box h2 {
+        font-size: 2rem;
+    }
+}
